@@ -1,3 +1,7 @@
-# Follow Me Checkpoint (W24)
+## 🎥 Demo Video
 
-Follow me 1D and 2D control and drive star checkpoints, from [Module 1](https://hellorob.org/modules/module1)
+[Click to Watch](https://drive.google.com/file/d/1T0GX4i565jqbaxXMFcNz_MGbnyjFbYJo/view?usp=sharing)
+
+## Link To Github Repo
+
+[Click to Repo](https://github.com/howard-hellorob/check-point-follow-me-c-neon/tree/main)
