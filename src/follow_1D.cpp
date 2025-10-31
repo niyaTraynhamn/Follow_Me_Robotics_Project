@@ -1,63 +1,38 @@
-/**
- * File: 1D_control.cpp
- *
- * Controls the robot to maintain a given distance to the wall directly in
- * front of it.
- *
- * This code uses Bang-Bang control or P-control to maintain the setpoint
- * distance.
- */
-
 #include <iostream>
 #include <cmath>
-
+#include <vector>
 #include <signal.h>
-
 #include <follow_me/common/utils.h>
 #include <mbot_bridge/robot.h>
 
-
-bool ctrl_c_pressed;
-void ctrlc(int)
-{
-    ctrl_c_pressed = true;
-}
-
+bool ctrl_c_pressed = false;
+void ctrlc(int) { ctrl_c_pressed = true; }
 
 int main(int argc, const char *argv[])
 {
     signal(SIGINT, ctrlc);
     signal(SIGTERM, ctrlc);
 
-    // Initialize the robot.
     mbot_bridge::MBot robot;
-    // We will store the Lidar scan data in these vectors.
-    std::vector<float> ranges;
-    std::vector<float> thetas;
+    std::vector<float> lidar_ranges;
+    std::vector<float> lidar_thetas;
 
-    // *** Task 1: Adjust these values appropriately ***
+    float target_distance = 0.5f;
+    float k_p_gain = 1.0f;
 
-    float setpoint = 0;  // The goal distance from the wall in meters
+    while (true)
+    {
+        robot.readLidarScan(lidar_ranges, lidar_thetas);
+        float front_distance = findFwdDist(lidar_ranges, lidar_thetas);
+        if (front_distance < 0) continue;
 
-    // *** End student code *** //
+        float error = target_distance - front_distance;
+        float linear_velocity = k_p_gain * error;
+        robot.drive(linear_velocity, 0.0f, 0.0f);
 
-    while (true) {
-        // This function gets the Lidar scan data.
-        robot.readLidarScan(ranges, thetas);
-
-        // Get the distance to the wall.
-        float dist_to_wall = findFwdDist(ranges, thetas);
-        if (dist_to_wall < 0) continue;
-
-        // *** Task 2: Implement the Follow Me controller *** //
-
-        // *** End Student Code *** //
-
-        if (ctrl_c_pressed)
-            break;
+        if (ctrl_c_pressed) break;
     }
 
-    // Stop the robot.
     robot.stop();
     return 0;
 }
