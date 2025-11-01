@@ -1,4 +1,4 @@
-## 🎥 Team Members
+## 👥 Team Members
 
 - **Gaurav Adhikari**
 - **Niya Traynham**
