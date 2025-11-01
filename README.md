@@ -2,6 +2,8 @@
 
 - **Gaurav Adhikari**
 - **Niya Traynham**
+- **Manjil Rawal**
+- **Aatman BC**
 
 ---
 
@@ -13,7 +15,7 @@
 
 ### 📏 Follow 1D
 
-[▶️ Click to Watch]()
+[▶️ Click to Watch](https://drive.google.com/file/d/1TebAFIOinIrIHQVsTWO7MC9Qt-uzSqwW/view?usp=drive_link)
 
 ### 🧭 Follow 2D
 
